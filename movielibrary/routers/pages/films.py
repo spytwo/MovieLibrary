@@ -1,5 +1,3 @@
-from typing import Optional
-
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
@@ -21,7 +19,7 @@ templates = Jinja2Templates(directory="movielibrary/templates")
 async def read_films(
     request: Request,
     db: AsyncSession = Depends(get_db),
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -48,7 +46,7 @@ async def list_series(
     db: AsyncSession = Depends(get_db),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -78,7 +76,7 @@ async def search_films(
     q: str | None = Query(None),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -109,7 +107,7 @@ async def read_films_by_rating_page(
     db: AsyncSession = Depends(get_db),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -139,7 +137,7 @@ async def read_films_by_genre(
     db: AsyncSession = Depends(get_db),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -169,7 +167,7 @@ async def read_films_by_country(
     db: AsyncSession = Depends(get_db),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -199,7 +197,7 @@ async def read_films_by_year(
     db: AsyncSession = Depends(get_db),
     page: int = Query(1, ge=1),
     page_size: int = 5,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)
@@ -227,7 +225,7 @@ async def read_film(
     id: int,
     request: Request,
     db: AsyncSession = Depends(get_db),
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     film_service = FilmService(db)
     genre_repo = GenreRepository(db)

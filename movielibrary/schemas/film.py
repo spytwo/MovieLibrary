@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
@@ -11,7 +10,7 @@ from movielibrary.schemas.genre import GenreRead
 class FilmBase(BaseModel):
     title: str
     year: int
-    description: Optional[str] = None
+    description: str | None = None
     rating: float
 
     @field_validator("rating")

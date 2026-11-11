@@ -4,4 +4,4 @@ from movielibrary.models.film import Film
 from movielibrary.models.genre import Genre
 from movielibrary.models.user import User
 
-__all__ = ["Film", "Genre", "Country", "FilmGenre", "FilmCountry", "User"]
+__all__ = ["Country", "Film", "FilmCountry", "FilmGenre", "Genre", "User"]

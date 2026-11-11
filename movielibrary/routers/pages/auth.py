@@ -1,5 +1,4 @@
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 from urllib.parse import quote
 
 from fastapi import (
@@ -130,7 +129,7 @@ async def login(
     if not user or not verify_password(password, user.password_hash):
         raise HTTPException(status_code=400, detail="Неверный email или пароль")
 
-    user.last_login = datetime.now(timezone.utc).replace(tzinfo=None)
+    user.last_login = datetime.now(UTC).replace(tzinfo=None)
     await db.commit()
 
     token = create_access_token(email=user.email)
@@ -182,7 +181,7 @@ async def forgot_password(
 @router.get("/account", response_class=HTMLResponse)
 async def account(
     request: Request,
-    current_user: Optional[User] = Depends(get_current_user_optional),
+    current_user: User | None = Depends(get_current_user_optional),
 ):
     csrf_token = get_or_create_csrf_token(request)
     response = templates.TemplateResponse(

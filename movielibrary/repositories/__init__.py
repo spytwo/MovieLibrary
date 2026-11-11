@@ -3,4 +3,4 @@ from .film import FilmRepository
 from .genre import GenreRepository
 from .user import UserRepository
 
-__all__ = ["FilmRepository", "GenreRepository", "CountryRepository", "UserRepository"]
+__all__ = ["CountryRepository", "FilmRepository", "GenreRepository", "UserRepository"]

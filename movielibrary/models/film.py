@@ -1,5 +1,3 @@
-from typing import List
-
 from sqlalchemy import Enum as SQLEnum
 from sqlalchemy import Float, Index, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -21,10 +19,10 @@ class Film(Base):
     rating: Mapped[float] = mapped_column(Float, nullable=False)
     photo: Mapped[str] = mapped_column(String, nullable=False)
 
-    genres: Mapped[List["FilmGenre"]] = relationship(
+    genres: Mapped[list["FilmGenre"]] = relationship(
         back_populates="film", cascade="all, delete-orphan", passive_deletes=True
     )
-    countries: Mapped[List["FilmCountry"]] = relationship(
+    countries: Mapped[list["FilmCountry"]] = relationship(
         back_populates="film", cascade="all, delete-orphan", passive_deletes=True
     )
 

@@ -2,8 +2,7 @@ import hashlib
 import hmac
 import secrets
 import string
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from fastapi import Depends, HTTPException, Request, Response, status
@@ -32,13 +31,13 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return password_hash.verify(plain_password, hashed_password)
 
 
-async def get_user_by_email(db: AsyncSession, email: str) -> Optional[User]:
+async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
     result = await db.execute(select(User).filter(User.email == email))
     return result.scalar_one_or_none()
 
 
 def create_access_token(email: str) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    expire = datetime.now(UTC) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
 
     data = {
         "sub": email,
@@ -60,7 +59,7 @@ def decode_access_token(token: str) -> str:
         if payload.get("type") != "access":
             raise InvalidTokenError("Invalid token type")
 
-        email: Optional[str] = payload.get("sub")
+        email: str | None = payload.get("sub")
 
         if email is None:
             raise InvalidTokenError("Missing subject")
@@ -74,7 +73,7 @@ def decode_access_token(token: str) -> str:
         ) from None
 
 
-def get_token_from_request(request: Request) -> Optional[str]:
+def get_token_from_request(request: Request) -> str | None:
     cookie = request.cookies.get("access_token")
 
     if cookie:
@@ -111,7 +110,7 @@ async def get_current_user_required(
 async def get_current_user_optional(
     request: Request,
     db: AsyncSession = Depends(get_db),
-) -> Optional[User]:
+) -> User | None:
     token = get_token_from_request(request)
 
     if not token:
@@ -152,7 +151,7 @@ def get_or_create_csrf_token(request: Request) -> str:
     return generate_csrf_token()
 
 
-def validate_csrf_token(token: Optional[str]) -> bool:
+def validate_csrf_token(token: str | None) -> bool:
     if not token:
         return False
     try:

@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -62,8 +60,8 @@ async def create_film(
     description: str = Form(""),
     photo: str = Form(""),
     code: str = Form(...),
-    genres: List[int] = Form([]),
-    countries: List[int] = Form([]),
+    genres: list[int] = Form([]),
+    countries: list[int] = Form([]),
     type: str = Form(...),
     csrf_token: str = Form(...),
     db: AsyncSession = Depends(get_db),

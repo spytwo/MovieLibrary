@@ -1,6 +1,6 @@
 import asyncio
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import aiohttp
 from aiogram import Bot, Dispatcher, F, types
@@ -30,7 +30,7 @@ class FilmCB(CallbackData, prefix="film"):
 
 
 async def fetch_json(
-    session: aiohttp.ClientSession, url: str, params: Optional[Dict[str, Any]] = None
+    session: aiohttp.ClientSession, url: str, params: dict[str, Any] | None = None
 ) -> Any:
     async with session.get(url, params=params) as resp:
         resp.raise_for_status()
@@ -46,7 +46,7 @@ async def cmd_search(message: types.Message):
 async def cmd_genres(message: types.Message, http_session: aiohttp.ClientSession):
     url = f"{API_BASE_URL}/api/genres/"
     try:
-        genres_data: List[str] = await fetch_json(http_session, url)
+        genres_data: list[str] = await fetch_json(http_session, url)
     except Exception as e:
         await message.answer(f"Не удалось получить жанры: {e}")
         return
@@ -81,7 +81,7 @@ async def handle_genre_callback(
     params = {"genre": genre, "page": page, "page_size": page_size}
 
     try:
-        films: List[Dict[str, Any]] = await fetch_json(http_session, url, params=params)
+        films: list[dict[str, Any]] = await fetch_json(http_session, url, params=params)
     except Exception as e:
         await call.message.answer(f"Не удалось получить фильмы жанра {genre}: {e}")
         await call.answer()
@@ -144,7 +144,7 @@ async def handle_text(message: types.Message, http_session: aiohttp.ClientSessio
 
     url = f"{API_BASE_URL}/api/films"
     try:
-        films: List[Dict[str, Any]] = await fetch_json(
+        films: list[dict[str, Any]] = await fetch_json(
             http_session, url, params={"q": query}
         )
     except Exception as e:
@@ -181,7 +181,7 @@ async def handle_film_details(
     url = f"{API_BASE_URL}/api/films/{film_id}"
 
     try:
-        film_data: Dict[str, Optional[Any]] = await fetch_json(http_session, url)
+        film_data: dict[str, Any | None] = await fetch_json(http_session, url)
     except Exception as e:
         await call.message.answer(f"Не удалось получить информацию о фильме: {e}")
         await call.answer()
