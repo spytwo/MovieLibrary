@@ -132,7 +132,7 @@ main {
 
 .movie-card img {
     width: 100%;
-    height: 410px;
+    height: 390px;
     object-fit: cover;
     display: block;
 }
